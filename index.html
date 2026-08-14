@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sound Doodle</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎨 Sound Doodle</h1>
+    <p class="subtitle">Draw with your mouse or finger — every stroke makes music.</p>
+  </header>
+
+  <main>
+    <canvas id="canvas"></canvas>
+
+    <div class="toolbar">
+      <div class="swatches" id="swatches">
+        <!-- swatches injected by JS -->
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          Brush size
+          <input type="range" id="brushSize" min="4" max="40" value="14" />
+        </label>
+        <label class="control">
+          Volume
+          <input type="range" id="volume" min="0" max="100" value="60" />
+        </label>
+        <button id="clearBtn">🗑 Clear</button>
+        <button id="muteBtn">🔊 Mute</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="controls">
+        <button id="recordBtn">⏺ Record</button>
+        <button id="playBtn" disabled>▶ Play</button>
+      </div>
+      <div class="controls">
+        <label class="control">
+          Preset doodle
+          <select id="presetSelect">
+            <option value="wave">🌊 Wave</option>
+            <option value="spiral">🌀 Spiral</option>
+            <option value="heart">💗 Heart</option>
+            <option value="zigzag">⚡ Zigzag</option>
+          </select>
+        </label>
+        <button id="demoBtn">✨ Play Preset</button>
+      </div>
+      <span id="status" class="status">Idle</span>
+    </div>
+
+    <p class="hint">Higher on the canvas = higher pitch. Each color plays a different instrument. Move slower for held notes, faster for playful blips. Hit Record, doodle a tune, then Play it back — or pick a preset doodle for a hands-free demo.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
